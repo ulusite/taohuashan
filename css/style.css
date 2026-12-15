@@ -5,7 +5,7 @@
     --border-color: #ccc;
     --button-color: #0b5fff;
     --scroll-padding-top: 2rem;
-    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-top: env(safe-area-inset-top, 0px); /* 0 on desktop */
 }
 
 * {
@@ -334,6 +334,18 @@ footer {
     /* stop the page scrolling behind the open drawer */
     body.toc-open {
         overflow: hidden;
+    }
+}
+
+/* ---------- iOS only: reserve space for the status bar ---------- */
+/* Safari reported an inset of 0 here, so supply a minimum height ourselves.
+   Only WebKit on iOS supports -webkit-touch-callout, so Chrome, Firefox on
+   Android and desktop browsers skip this block entirely. */
+@supports (-webkit-touch-callout: none) {
+    @media (max-width: 800px) {
+        :root {
+            --safe-top: max(env(safe-area-inset-top, 0px), 3rem);
+        }
     }
 }
 
