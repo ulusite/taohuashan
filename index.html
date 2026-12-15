@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>《桃花扇》摘要</title>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+    <link href="./css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- hidden until the TOC has been built -->
+    <button id="toc-toggle" class="toc-toggle" aria-expanded="false" aria-controls="toc" hidden>目錄</button>
+    <div id="toc-backdrop" hidden></div>
+
+    <div class="layout">
+        <nav id="toc" class="pending" aria-label="目錄">
+            <h2>目錄</h2>
+            <div id="toc-content"></div>
+        </nav>
+        <main id="doc">
+            <span class="loading" role="status" aria-live="polite">
+                正　在　讀　取　
+                <span class="dots" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </span>
+        </main>
+    </div>
+
+    <button id="to-top" class="to-top" type="button" aria-label="回到頂端">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M12 20V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
+
+    <footer>
+        Copyright (c) <span class="year"></span> ulusite (12/14/26)
+    </footer>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>

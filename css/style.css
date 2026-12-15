@@ -1,0 +1,361 @@
+:root {
+    --page-max-width: 1100px;
+    --common-height: 1.6;
+    --common-spacing: 2rem;
+    --border-color: #ccc;
+    --button-color: #0b5fff;
+    --scroll-padding-top: 2rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* headings and in-page jumps land below the top edge.
+       don't also set scroll-margin-top on headings, the two add together */
+    scroll-padding-top: var(--scroll-padding-top);
+}
+
+/* a blank strip that hides text as it scrolls past the top */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--scroll-padding-top);
+    background: #fff;
+    z-index: 10;
+}
+
+body {
+    margin: 0 auto;
+    font-family: system-ui, sans-serif;
+    font-size: larger;
+    line-height: var(--common-height);
+    color: #222;
+}
+
+.layout {
+    display: flex;
+    align-items: flex-start;
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    gap: var(--common-spacing);
+    padding: 0 var(--common-spacing);
+}
+
+/* Used from JS when the doc has no TOC */
+.no-toc {
+    display: none !important;
+}
+
+/* ---------- Sidebar (desktop) ---------- */
+#toc {
+    position: sticky;
+    top: var(--scroll-padding-top);
+    flex: 0 0 260px;
+    max-height: calc(100vh - var(--common-spacing));
+    overflow-y: auto;
+    margin-top: var(--common-spacing);
+    padding-right: 1rem;
+    border-right: 1px solid var(--border-color);
+    font-size: large;
+    transition: opacity 0.5s ease;
+}
+
+/* hidden while the doc is loading, but still takes up its space */
+#toc.pending {
+    visibility: hidden;
+    opacity: 0;
+}
+
+/* The only h2 in the toc, the html text "目錄" */
+#toc h2 {
+    margin: 4px 0 0 0;
+    font-size: large;
+}
+
+#toc p {
+    margin: 0.25rem 0;
+}
+
+#toc a {
+    color: #444;
+    text-decoration: none;
+}
+
+#toc a:hover {
+    color: var(--button-color);
+}
+
+#toc a:focus-visible {
+    outline: 2px solid var(--button-color);
+    outline-offset: 2px;
+}
+
+/* Hidden on desktop; shown in the mobile block */
+.toc-toggle {
+    display: none;
+}
+
+/* ---------- Document ---------- */
+#doc {
+    flex: 1;
+    min-width: 0;
+    margin: var(--common-spacing) 0;
+}
+
+#doc .doc-title {
+    font-size: 2.4rem;
+    line-height: 1.2;
+    margin: 0 0 0.5rem;
+}
+
+#doc.fade-in {
+    animation: doc-fade-in 0.5s ease-out;
+}
+
+@keyframes doc-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Loader ---------- */
+.loading {
+    font-size: larger;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #666;
+}
+
+.dots {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.2;
+    animation: dot-pulse 1.4s infinite ease-in-out;
+}
+
+.dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes dot-pulse {
+
+    0%,
+    80%,
+    100% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+
+    40% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* ---------- Back to top ---------- */
+.to-top {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 20; /* above content, below the mobile drawer and backdrop */
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    font: inherit;
+    /* font-weight: 500;
+    font-size: 1.4rem; */
+    line-height: 1;
+    color: var(--button-color);
+    background: #fff;
+    border: 1px solid var(--button-color);
+    border-radius: 50%;
+    cursor: pointer;
+    /* hidden state: visibility keeps it out of the tab order */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.to-top svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;   /* follows the button color, including the hover state */
+    stroke-width: 3;        /* the thickness: 2 = medium, 3 = bold, 4 = very bold */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.to-top:hover {
+    background: var(--button-color);
+    color: #fff;
+}
+
+.to-top:focus-visible {
+    outline: 2px solid var(--button-color);
+    outline-offset: 2px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px dotted var(--border-color);
+    letter-spacing: 2px;
+}
+
+.date {
+    float: right;
+}
+
+/* ---------- Mobile: slide-in drawer ---------- */
+@media (max-width: 800px) {
+    .layout {
+        display: block;
+    }
+
+    /* room for the button */
+    #doc {
+        margin-top: 4rem;
+    }
+
+    .toc-toggle {
+        display: inline-flex;
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 30;
+        padding: 0.5rem 1rem;
+        font: inherit;
+        color: var(--button-color);
+        background: #fff;
+        border: 1px solid var(--button-color);
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .toc-toggle[hidden] {
+        display: none;
+    }
+
+    .toc-toggle:focus-visible {
+        outline: 2px solid var(--button-color);
+        outline-offset: 2px;
+    }
+    .toc-toggle {
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .toc-toggle:hover {
+        background: var(--button-color);
+        color: #fff;
+    }
+
+    /* NOTE: no display:none here. Closed state is off-screen + visibility:hidden,
+       which is what lets it animate both in and out. */
+    #toc {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(85vw, 320px);
+        max-height: none;
+        margin: 0;
+        padding: 1rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: #fff;
+        border-right: 1px solid #ddd;
+        z-index: 40;
+        transform: translateX(-100%);
+        visibility: hidden;
+        /* visibility waits until the slide-out finishes, then removes the
+           closed links from the tab order and screen readers */
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
+    }
+
+    #toc.open {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.3s ease;
+    }
+
+    #toc-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 35;
+    }
+
+    #toc-backdrop[hidden] {
+        display: none;
+    }
+
+    /* stop the page scrolling behind the open drawer */
+    body.toc-open {
+        overflow: hidden;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    #doc.fade-in {
+        animation: none;
+    }
+
+    .dots span {
+        animation: none;
+        opacity: 0.6;
+        transform: none;
+    }
+
+    #toc,
+    #toc.open {
+        transition: none;
+    }
+
+    .to-top,
+    .to-top.show {
+        transition: none;
+        transform: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
