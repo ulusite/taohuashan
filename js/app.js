@@ -2,7 +2,6 @@ const DOC_PATH = "static/taohuashan.docx";
 const mobileQuery = window.matchMedia("(max-width: 800px)");
 
 /* ---------- TOC extraction ---------- */
-
 // Moves the doc's own TOC into the sidebar. Returns true if one was found.
 function moveDocToc() {
     const doc = document.getElementById("doc");
@@ -55,7 +54,6 @@ function indentToc() {
 }
 
 /* ---------- Mobile drawer ---------- */
-
 function setOpen(open, returnFocus) {
     const toggle = document.getElementById("toc-toggle");
     const toc = document.getElementById("toc");
@@ -99,21 +97,22 @@ function initTocToggle() {
 }
 
 /* ---------- Back to top ---------- */
-
 function initBackToTop() {
     const btn = document.getElementById("to-top");
+    const page = document.getElementById("page");
 
-    // Show the button once the user has scrolled down a bit
-    const update = () => btn.classList.toggle("show", window.scrollY > 400);
+    const update = () => {
+        const s = getScroller();
+        const y = s === window ? window.scrollY : s.scrollTop;
+        btn.classList.toggle("show", y > 400);
+    };
     window.addEventListener("scroll", update, { passive: true });
+    page.addEventListener("scroll", update, { passive: true });   // element scrolls don't bubble to window
     update();
 
     btn.addEventListener("click", () => {
-        // Uses the smooth scrolling from CSS (disabled for reduced motion)
-        window.scrollTo({ top: 0 });
+        getScroller().scrollTo({ top: 0 });
 
-        // Move keyboard/screen reader focus to the top of the doc,
-        // because the button hides itself once we're at the top
         const title = document.querySelector("#doc h1, #doc h2");
         if (title) {
             title.setAttribute("tabindex", "-1");
@@ -128,8 +127,13 @@ function setPageTitle() {
     if (text) document.title = text;   // otherwise the <title> in index.html stays as the fallback
 }
 
-/* ---------- Load the document ---------- */
 
+function getScroller() {
+    const page = document.getElementById("page");
+    return getComputedStyle(page).position === "absolute" ? page : window;
+}
+
+/* ---------- Load the document ---------- */
 function onLoad() {
     const doc = document.getElementById("doc");
     const toc = document.getElementById("toc");

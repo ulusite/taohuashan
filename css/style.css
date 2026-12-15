@@ -253,7 +253,7 @@ footer {
 
     /* room for the button */
     #doc {
-        margin-top: calc(4rem + var(--safe-top));
+        margin-top: calc(2rem + var(--safe-top));
     }
 
     .toc-toggle {
@@ -336,24 +336,38 @@ footer {
         overflow: hidden;
     }
 }
-
-/* ---------- iOS only: reserve space for the status bar ---------- */
-/* Safari reported an inset of 0 here, so supply a minimum height ourselves.
-   Only WebKit on iOS supports -webkit-touch-callout, so Chrome, Firefox on
-   Android and desktop browsers skip this block entirely. */
+/* ---------- iOS only: scroll an inner container so nothing slides under the status bar ---------- */
 @supports (-webkit-touch-callout: none) {
     @media (max-width: 800px) {
-        :root {
-            --safe-top: max(env(safe-area-inset-top, 0px), 3rem);
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
         }
-        body::before {
-            background: red;   /* temporary test */
+
+        #page {
+            position: absolute;   /* absolute, not fixed: fixed would create a stacking context
+                                     and put the drawer below the backdrop and toggle button */
+            inset: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--scroll-padding-top) + var(--safe-top));
+        }
+
+        /* lock the page behind the open drawer */
+        body.toc-open #page {
+            overflow-y: hidden;
         }
     }
 }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+    #page {
+        scroll-behavior: auto;
+    }
+
     #doc.fade-in {
         animation: none;
     }
