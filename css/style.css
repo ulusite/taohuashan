@@ -5,6 +5,7 @@
     --border-color: #ccc;
     --button-color: #0b5fff;
     --scroll-padding-top: 2rem;
+    --safe-top: env(safe-area-inset-top, 0px);
 }
 
 * {
@@ -15,7 +16,7 @@ html {
     scroll-behavior: smooth;
     /* headings and in-page jumps land below the top edge.
        don't also set scroll-margin-top on headings, the two add together */
-    scroll-padding-top: var(--scroll-padding-top);
+    scroll-padding-top: calc(var(--scroll-padding-top) + var(--safe-top));
 }
 
 /* a blank strip that hides text as it scrolls past the top */
@@ -25,7 +26,7 @@ body::before {
     top: 0;
     left: 0;
     right: 0;
-    height: var(--scroll-padding-top);
+    height: calc(var(--scroll-padding-top) + var(--safe-top));
     background: #fff;
     z-index: 10;
 }
@@ -181,13 +182,12 @@ body {
     position: fixed;
     right: 1rem;
     bottom: 1rem;
-    z-index: 20; /* above content, below the mobile drawer and backdrop */
+    z-index: 20;
+    /* above content, below the mobile drawer and backdrop */
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
     font: inherit;
-    /* font-weight: 500;
-    font-size: 1.4rem; */
     line-height: 1;
     color: var(--button-color);
     background: #fff;
@@ -208,11 +208,14 @@ body {
     width: 1.5rem;
     height: 1.5rem;
     fill: none;
-    stroke: currentColor;   /* follows the button color, including the hover state */
-    stroke-width: 3;        /* the thickness: 2 = medium, 3 = bold, 4 = very bold */
+    stroke: currentColor;
+    /* follows the button color, including the hover state */
+    stroke-width: 2.5;
+    /* the thickness: 2 = medium, 3 = bold, 4 = very bold */
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
 .to-top.show {
     opacity: 1;
     visibility: visible;
@@ -250,13 +253,13 @@ footer {
 
     /* room for the button */
     #doc {
-        margin-top: 4rem;
+        margin-top: calc(4rem + var(--safe-top));
     }
 
     .toc-toggle {
         display: inline-flex;
         position: fixed;
-        top: 1rem;
+        top: calc(1rem + var(--safe-top));
         right: 1rem;
         z-index: 30;
         padding: 0.5rem 1rem;
@@ -277,6 +280,7 @@ footer {
         outline: 2px solid var(--button-color);
         outline-offset: 2px;
     }
+
     .toc-toggle {
         transition: background-color 0.2s ease, color 0.2s ease;
     }
@@ -307,6 +311,7 @@ footer {
         /* visibility waits until the slide-out finishes, then removes the
            closed links from the tab order and screen readers */
         transition: transform 0.3s ease, visibility 0s linear 0.3s;
+        padding-top: calc(1rem + var(--safe-top));
     }
 
     #toc.open {
