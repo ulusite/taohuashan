@@ -177,11 +177,3 @@ document.addEventListener("DOMContentLoaded", () => {
     initBackToTop();
     onLoad();
 });
-
-const probe = document.createElement("div");
-probe.style.cssText = "position:fixed;left:0;bottom:0;z-index:999;padding:4px 8px;background:#000;color:#fff;font:14px monospace";
-const edge = document.createElement("div");
-edge.style.paddingTop = "env(safe-area-inset-top, 0px)";
-document.body.append(edge);
-probe.textContent = "inset-top: " + getComputedStyle(edge).paddingTop;
-document.body.append(probe);

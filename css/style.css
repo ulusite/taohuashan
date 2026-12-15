@@ -346,6 +346,9 @@ footer {
         :root {
             --safe-top: max(env(safe-area-inset-top, 0px), 3rem);
         }
+        body::before {
+            background: red;   /* temporary test */
+        }
     }
 }
 
