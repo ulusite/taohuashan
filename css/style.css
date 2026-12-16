@@ -4,8 +4,7 @@
     --common-spacing: 2rem;
     --border-color: #ccc;
     --button-color: #0b5fff;
-    --scroll-padding-top: 2rem;
-    --safe-top: env(safe-area-inset-top, 0px); /* 0 on desktop */
+    --scroll-padding-top: 1rem;
 }
 
 * {
@@ -16,7 +15,7 @@ html {
     scroll-behavior: smooth;
     /* headings and in-page jumps land below the top edge.
        don't also set scroll-margin-top on headings, the two add together */
-    scroll-padding-top: calc(var(--scroll-padding-top) + var(--safe-top));
+    scroll-padding-top: var(--scroll-padding-top);
 }
 
 /* a blank strip that hides text as it scrolls past the top */
@@ -26,7 +25,7 @@ body::before {
     top: 0;
     left: 0;
     right: 0;
-    height: calc(var(--scroll-padding-top) + var(--safe-top));
+    height: var(--scroll-padding-top);
     background: #fff;
     z-index: 10;
 }
@@ -56,11 +55,12 @@ body {
 /* ---------- Sidebar (desktop) ---------- */
 #toc {
     position: sticky;
-    top: var(--scroll-padding-top);
+    top: var(--common-spacing);
     flex: 0 0 260px;
     max-height: calc(100vh - var(--common-spacing));
     overflow-y: auto;
-    margin-top: var(--common-spacing);
+    overscroll-behavior: contain;
+    /* margin-top: var(--common-spacing); */
     padding-right: 1rem;
     border-right: 1px solid var(--border-color);
     font-size: large;
@@ -223,7 +223,14 @@ body {
     transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.to-top:hover {
+@media (hover: hover) {
+    .to-top:hover {
+        background: var(--button-color);
+        color: #fff;
+    }
+}
+
+.to-top:active {
     background: var(--button-color);
     color: #fff;
 }
@@ -236,9 +243,9 @@ body {
 /* ---------- Footer ---------- */
 footer {
     text-align: center;
-    padding: 20px 0;
-    border-top: 1px dotted var(--border-color);
-    letter-spacing: 2px;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border-color);
+    letter-spacing: 1px;
 }
 
 .date {
@@ -253,13 +260,13 @@ footer {
 
     /* room for the button */
     #doc {
-        margin-top: calc(2rem + var(--safe-top));
+        margin-top: 1rem;
     }
 
     .toc-toggle {
         display: inline-flex;
         position: fixed;
-        top: calc(1rem + var(--safe-top));
+        top: 1rem;
         right: 1rem;
         z-index: 30;
         padding: 0.5rem 1rem;
@@ -311,7 +318,6 @@ footer {
         /* visibility waits until the slide-out finishes, then removes the
            closed links from the tab order and screen readers */
         transition: transform 0.3s ease, visibility 0s linear 0.3s;
-        padding-top: calc(1rem + var(--safe-top));
     }
 
     #toc.open {
@@ -336,9 +342,11 @@ footer {
         overflow: hidden;
     }
 }
+
 /* ---------- iOS only: scroll an inner container so nothing slides under the status bar ---------- */
 @supports (-webkit-touch-callout: none) {
     @media (max-width: 800px) {
+
         html,
         body {
             height: 100%;
@@ -346,13 +354,14 @@ footer {
         }
 
         #page {
-            position: absolute;   /* absolute, not fixed: fixed would create a stacking context
+            position: absolute;
+            /* absolute, not fixed: fixed would create a stacking context
                                      and put the drawer below the backdrop and toggle button */
             inset: 0;
             overflow-y: auto;
             overscroll-behavior: contain;
             scroll-behavior: smooth;
-            scroll-padding-top: calc(var(--scroll-padding-top) + var(--safe-top));
+            scroll-padding-top: var(--scroll-padding-top);
         }
 
         /* lock the page behind the open drawer */
