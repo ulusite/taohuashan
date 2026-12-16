@@ -6,6 +6,10 @@
     --border-color: #ccc;
     --button-color: #0b5fff;
     --scroll-padding-top: 1rem;
+    --main-color: #222;
+    --toc-color: #444;
+    --aux-color: #666;
+    --white-color: #fff;
 }
 
 * {
@@ -27,7 +31,7 @@ body::before {
     left: 0;
     right: 0;
     height: var(--scroll-padding-top);
-    background: #fff;
+    background: var(--white-color);
     z-index: 10;
 }
 
@@ -36,7 +40,7 @@ body {
     font-family: system-ui, sans-serif;
     font-size: larger;
     line-height: var(--common-height);
-    color: #222;
+    color: var(--main-color);
 }
 
 .layout {
@@ -56,6 +60,7 @@ body {
 /* ---------- Sidebar (desktop) ---------- */
 #toc {
     position: sticky;
+    /* top position leaves space for the blank scroll padding, same as #doc */
     top: var(--scroll-padding-top);
     flex: 0 0 260px;
     max-height: calc(100vh - var(--scroll-padding-top));
@@ -84,7 +89,7 @@ body {
 }
 
 #toc a {
-    color: #444;
+    color: var(--toc-color);
     text-decoration: none;
 }
 
@@ -106,6 +111,7 @@ body {
 #doc {
     flex: 1;
     min-width: 0;
+    /* margin top leaves space for the blank scroll padding, same as #toc */
     margin: var(--scroll-padding-top) 0;
 }
 
@@ -137,7 +143,7 @@ body {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    color: #666;
+    color: var(--aux-color);
 }
 
 .dots {
@@ -190,7 +196,7 @@ body {
     font: inherit;
     line-height: 1;
     color: var(--button-color);
-    background: #fff;
+    background: var(--white-color);
     border: 1px solid var(--button-color);
     border-radius: 50%;
     cursor: pointer;
@@ -221,21 +227,22 @@ body {
     visibility: visible;
     transform: none;
     transition: opacity 0.3s ease, transform 0.3s ease,
-                background-color 0.3s ease, color 0.3s ease;
+        background-color 0.3s ease, color 0.3s ease;
 }
 
 @media (hover: hover) {
     .to-top:hover {
         background: var(--button-color);
-        color: #fff;
+        color: var(--white-color);
     }
 }
 
 .to-top:active,
 .to-top.pressed {
     background: var(--button-color);
-    color: #fff;
+    color: var(--white-color);
 }
+
 .to-top:focus-visible {
     outline: 2px solid var(--button-color);
     outline-offset: 2px;
@@ -249,8 +256,8 @@ footer {
     letter-spacing: 1px;
 }
 
-.short-date {
-    font-size: medium;
+.date {
+    font-size: small;
 }
 
 /* ---------- Mobile: slide-in drawer ---------- */
@@ -273,7 +280,7 @@ footer {
         padding: 0.5rem var(--spacer1);
         font: inherit;
         color: var(--button-color);
-        background: #fff;
+        background: var(--white-color);
         border: 1px solid var(--button-color);
         border-radius: 10px;
         cursor: pointer;
@@ -296,18 +303,18 @@ footer {
     @media (hover: hover) {
         .toc-toggle:hover {
             background: var(--button-color);
-            color: #fff;
+            color: var(--white-color);
         }
     }
 
     .toc-toggle:active {
         background: var(--button-color);
-        color: #fff;
+        color: var(--white-color);
     }
 
     .toc-toggle[aria-expanded="true"] {
         background: var(--button-color);
-        color: #fff;
+        color: var(--white-color);
     }
 
     /* NOTE: no display:none here. Closed state is off-screen + visibility:hidden,
@@ -323,8 +330,8 @@ footer {
         padding: var(--spacer1);
         overflow-y: auto;
         overscroll-behavior: contain;
-        background: #fff;
-        border-right: 1px solid #ddd;
+        background: var(--white-color);
+        border-right: 1px solid var(--border-color);
         z-index: 40;
         transform: translateX(-100%);
         visibility: hidden;
@@ -369,7 +376,7 @@ footer {
         #page {
             position: absolute;
             /* absolute, not fixed: fixed would create a stacking context
-                                     and put the drawer below the backdrop and toggle button */
+               and put the drawer below the backdrop and toggle button */
             inset: 0;
             overflow-y: auto;
             overscroll-behavior: contain;
