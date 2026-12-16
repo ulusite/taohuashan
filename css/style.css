@@ -1,7 +1,8 @@
 :root {
     --page-max-width: 1100px;
     --common-height: 1.6;
-    --common-spacing: 2rem;
+    --spacer1: 1rem;
+    --spacer2: 2rem;
     --border-color: #ccc;
     --button-color: #0b5fff;
     --scroll-padding-top: 1rem;
@@ -43,8 +44,8 @@ body {
     align-items: flex-start;
     max-width: var(--page-max-width);
     margin: 0 auto;
-    gap: var(--common-spacing);
-    padding: 0 var(--common-spacing);
+    gap: var(--spacer2);
+    padding: 0 var(--spacer2);
 }
 
 /* Used from JS when the doc has no TOC */
@@ -60,7 +61,7 @@ body {
     max-height: calc(100vh - var(--scroll-padding-top));
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-right: 1rem;
+    padding-right: var(--spacer1);
     border-right: 1px solid var(--border-color);
     font-size: large;
     transition: opacity 0.5s ease;
@@ -179,8 +180,8 @@ body {
 /* ---------- Back to top ---------- */
 .to-top {
     position: fixed;
-    right: 1rem;
-    bottom: 1rem;
+    right: var(--spacer1);
+    bottom: var(--spacer1);
     z-index: 20;
     /* above content, below the mobile drawer and backdrop */
     width: 2.75rem;
@@ -219,7 +220,8 @@ body {
     opacity: 1;
     visibility: visible;
     transform: none;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease,
+                background-color 0.3s ease, color 0.3s ease;
 }
 
 @media (hover: hover) {
@@ -229,11 +231,11 @@ body {
     }
 }
 
-.to-top:active {
+.to-top:active,
+.to-top.pressed {
     background: var(--button-color);
     color: #fff;
 }
-
 .to-top:focus-visible {
     outline: 2px solid var(--button-color);
     outline-offset: 2px;
@@ -247,8 +249,8 @@ footer {
     letter-spacing: 1px;
 }
 
-.date {
-    float: right;
+.short-date {
+    font-size: medium;
 }
 
 /* ---------- Mobile: slide-in drawer ---------- */
@@ -259,16 +261,16 @@ footer {
 
     /* room for the button */
     #doc {
-        margin-top: 1rem;
+        margin-top: var(--spacer1);
     }
 
     .toc-toggle {
         display: inline-flex;
         position: fixed;
-        top: 1rem;
-        right: 1rem;
+        top: var(--spacer1);
+        right: var(--spacer1);
         z-index: 30;
-        padding: 0.5rem 1rem;
+        padding: 0.5rem var(--spacer1);
         font: inherit;
         color: var(--button-color);
         background: #fff;
@@ -291,7 +293,19 @@ footer {
         transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .toc-toggle:hover {
+    @media (hover: hover) {
+        .toc-toggle:hover {
+            background: var(--button-color);
+            color: #fff;
+        }
+    }
+
+    .toc-toggle:active {
+        background: var(--button-color);
+        color: #fff;
+    }
+
+    .toc-toggle[aria-expanded="true"] {
         background: var(--button-color);
         color: #fff;
     }
@@ -306,7 +320,7 @@ footer {
         width: min(85vw, 320px);
         max-height: none;
         margin: 0;
-        padding: 1rem;
+        padding: var(--spacer1);
         overflow-y: auto;
         overscroll-behavior: contain;
         background: #fff;

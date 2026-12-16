@@ -111,6 +111,10 @@ function initBackToTop() {
     update();
 
     btn.addEventListener("click", () => {
+        btn.classList.add("pressed");
+        clearTimeout(btn.pressTimer);
+        btn.pressTimer = setTimeout(() => btn.classList.remove("pressed"), 700);
+
         getScroller().scrollTo({ top: 0 });
 
         const title = document.querySelector("#doc h1, #doc h2");
