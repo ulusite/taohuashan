@@ -61,6 +61,11 @@ function setOpen(open, returnFocus) {
 
     toc.classList.toggle("open", open);
     document.body.classList.toggle("toc-open", open);
+    // keep keyboard and screen reader focus inside the drawer
+    ["doc", "to-top"].forEach(id => {
+        document.getElementById(id).inert = open;
+    });
+    document.querySelector("footer").inert = open;
     backdrop.hidden = !open;
     toggle.setAttribute("aria-expanded", String(open));
 
@@ -97,25 +102,41 @@ function initTocToggle() {
 }
 
 /* ---------- Back to top ---------- */
+let scroller = window;
+
+function refreshScroller() {
+    const page = document.getElementById("page");
+    scroller = getComputedStyle(page).position === "absolute" ? page : window;
+}
+
 function initBackToTop() {
     const btn = document.getElementById("to-top");
     const page = document.getElementById("page");
 
+    refreshScroller();   // initial value
+
     const update = () => {
-        const s = getScroller();
-        const y = s === window ? window.scrollY : s.scrollTop;
+        const y = scroller === window ? window.scrollY : scroller.scrollTop;
         btn.classList.toggle("show", y > 400);
     };
+
+    // the scroller can change when the width crosses 800px
+    mobileQuery.addEventListener("change", () => {
+        refreshScroller();
+        update();
+    });
+
     window.addEventListener("scroll", update, { passive: true });
-    page.addEventListener("scroll", update, { passive: true });   // element scrolls don't bubble to window
+    page.addEventListener("scroll", update, { passive: true });
     update();
 
     btn.addEventListener("click", () => {
         btn.classList.add("pressed");
         clearTimeout(btn.pressTimer);
+        // add visual feedback for the button press
         btn.pressTimer = setTimeout(() => btn.classList.remove("pressed"), 700);
 
-        getScroller().scrollTo({ top: 0 });
+        scroller.scrollTo({ top: 0 });
 
         const title = document.querySelector("#doc h1, #doc h2");
         if (title) {
@@ -129,12 +150,6 @@ function setPageTitle() {
     const title = document.querySelector("#doc h1.doc-title, #doc h1");
     const text = title && title.textContent.trim();
     if (text) document.title = text;   // otherwise the <title> in index.html stays as the fallback
-}
-
-
-function getScroller() {
-    const page = document.getElementById("page");
-    return getComputedStyle(page).position === "absolute" ? page : window;
 }
 
 /* ---------- Load the document ---------- */
@@ -174,6 +189,7 @@ function onLoad() {
             doc.classList.add("fade-in");
         })
         .catch(err => {
+            doc.setAttribute("role", "alert");
             doc.textContent = "Error: " + err.message;
             toc.classList.add("no-toc");
         });

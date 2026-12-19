@@ -119,6 +119,7 @@ body {
     font-size: 2.4rem;
     line-height: 1.25;
     margin: 0;
+    padding-right: 2rem; /* room for toc toggle button */
 }
 
 #doc.fade-in {
@@ -251,9 +252,10 @@ body {
 /* ---------- Footer ---------- */
 footer {
     text-align: center;
-    padding: 1.25rem 0;
+    padding: 1.5rem 0;
     border-top: 1px solid var(--border-color);
     letter-spacing: 1px;
+    font-size: medium;
 }
 
 .date {
@@ -266,7 +268,6 @@ footer {
         display: block;
     }
 
-    /* room for the button */
     #doc {
         margin-top: var(--spacer1);
     }
@@ -285,6 +286,7 @@ footer {
         border-radius: 10px;
         cursor: pointer;
         font-weight: 500;
+        transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .toc-toggle[hidden] {
@@ -294,10 +296,6 @@ footer {
     .toc-toggle:focus-visible {
         outline: 2px solid var(--button-color);
         outline-offset: 2px;
-    }
-
-    .toc-toggle {
-        transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     @media (hover: hover) {
@@ -360,6 +358,10 @@ footer {
     /* stop the page scrolling behind the open drawer */
     body.toc-open {
         overflow: hidden;
+    }
+
+    footer {
+        padding: 0.5rem 0 4rem; /* extra bottom padding for the mobile to-top button */
     }
 }
 
