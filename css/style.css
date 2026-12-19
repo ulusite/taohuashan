@@ -361,7 +361,7 @@ footer {
     }
 
     footer {
-        padding: 0.5rem 0 4rem; /* extra bottom padding for the mobile to-top button */
+        padding: var(--spacer1) 0 0 0; /* extra top padding for the mobile to-top button */
     }
 }
 
