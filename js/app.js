@@ -212,7 +212,12 @@ function onLoad() {
                     "p[style-name='Heading 3'] => h4:fresh",
                     "p[style-name='Heading 4'] => h5:fresh",
                     "p[style-name='Heading 5'] => h6:fresh",
-                    "p[style-name='Heading 6'] => h6:fresh"
+                    "p[style-name='Heading 6'] => h6:fresh",
+                    "p[style-name='Subtitle'] => div.tight-group > p:fresh"
+                    /* repurpose google doc's built-in "Subtitle" style to mean
+                       a tight group of paragraphs that should be visually grouped
+                       together with no extra spacing between them. The tight group
+                       itself has normal spacing before and after it. */
                 ]
             }
         ))
@@ -221,6 +226,7 @@ function onLoad() {
                 console.warn(`mammoth: ${result.messages.length} message(s)`);
                 result.messages.forEach(m => console.warn(`  [${m.type}] ${m.message}`));
             }
+            document.querySelector(".loading")?.remove(); // removeloader
             gloEls.doc.innerHTML = result.value;
             gloEls.docTitle = gloEls.doc.querySelector(`${DOC_TITLE_SELECTOR}`);
             setPageTitle(gloEls.docTitle);

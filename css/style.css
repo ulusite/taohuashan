@@ -21,6 +21,7 @@ html {
     /* headings and in-page jumps land below the top edge.
        don't also set scroll-margin-top on headings, the two add together */
     scroll-padding-top: var(--scroll-padding-top);
+    font-size: 100%;
 }
 
 /* a blank strip that hides text as it scrolls past the top */
@@ -38,7 +39,8 @@ body::before {
 body {
     margin: 0 auto;
     font-family: system-ui, sans-serif;
-    font-size: larger;
+    font-size: 1.2rem;
+    /* ~19.2px ("larger" - comfortable reading size) */
     line-height: var(--common-height);
     color: var(--main-color);
 }
@@ -68,7 +70,8 @@ body {
     overscroll-behavior: contain;
     padding-right: var(--spacer1);
     border-right: 1px solid var(--border-color);
-    font-size: large;
+    font-size: 1.125rem;
+    /* ~18px ("large" - slightly more compact for TOC links) */
     transition: opacity 0.5s ease;
 }
 
@@ -81,7 +84,7 @@ body {
 /* The only h2 in the toc, the html text "目錄" */
 #toc h2 {
     margin: 0;
-    font-size: large;
+    font-size: 1.125rem;
 }
 
 #toc-content ul,
@@ -124,6 +127,15 @@ body {
     margin: 0;
 }
 
+#doc .tight-group {
+    margin: 1em 0;
+    /* Keeps normal spacing after the whole group ends */
+}
+
+#doc .tight-group p {
+    margin: 0;
+}
+
 #doc.fade-in {
     animation: doc-fade-in 0.5s ease-out;
 }
@@ -142,10 +154,11 @@ body {
 
 /* ---------- Loader ---------- */
 .loading {
-    font-size: larger;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
+    display: block;
+    text-align: center;
+    position: relative;
+    top: 2.5rem;
+    height: 5rem;
     color: var(--aux-color);
 }
 
@@ -261,11 +274,11 @@ footer {
     padding: 1.5rem 0;
     border-top: 1px solid var(--border-color);
     letter-spacing: 1px;
-    font-size: medium;
+    font-size: 1rem;
 }
 
 .date {
-    font-size: small;
+    font-size: 0.8125rem;
 }
 
 /* ---------- Mobile: slide-in drawer ---------- */
@@ -279,7 +292,8 @@ footer {
     }
 
     #doc .doc-title {
-        padding-right: 2rem; /* room for toc toggle button */
+        padding-right: 2.5rem;
+        /* room for toc toggle button */
     }
 
     .toc-toggle {
@@ -375,7 +389,7 @@ footer {
     }
 
     footer {
-        padding: var(--spacer1) 0 0 0; /* extra top padding for the mobile to-top button */
+        padding: 0.25rem 0;
     }
 }
 
