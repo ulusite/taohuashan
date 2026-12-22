@@ -1,4 +1,3 @@
-const DOC_PATH = "static/taohuashan.docx";
 const mobileQuery = window.matchMedia("(max-width: 800px)");
 let gloScroller;
 
@@ -192,60 +191,56 @@ function setPageTitle(title) {
     if (text) document.title = text;   // otherwise the <title> in index.html stays as the fallback
 }
 
-/* ---------- Load the document ---------- */
+/* ---------- Load the document with worker---------- */
 function onLoad() {
-    const DOC_TITLE_SELECTOR = "h1.doc-title";
+
+    const onError = function(worker, errMessage) {
+        worker.terminate();
+        document.querySelector(".loading")?.classList.add("hidden");
+        gloEls.doc.setAttribute("role", "alert");
+        gloEls.doc.textContent = "Error: " + errMessage;
+        gloEls.toc.classList.add("no-toc");
+    }
+
+    const worker = new Worker('./js/mammoth-worker.js');
+    worker.onmessage = ({ data }) => {
+        if (!data.ok) {
+            onError(worker, data.error || "Worker failed to start");
+            return;
+        }
+        worker.terminate();
+        if (data.messages?.length) {
+            console.warn(`mammoth: ${data.messages.length} message(s)`);
+            data.messages.forEach(m => console.warn(`  [${m.type}] ${m.message}`));
+        }
+
+        document.querySelector(".loading")?.classList.add("hidden");
+        gloEls.doc.innerHTML = data.value;
+        gloEls.docTitle = gloEls.doc.querySelector("h1.doc-title");
+        setPageTitle(gloEls.docTitle);
+        if (moveDocToc()) {
+            normalizeToc();
+            indentToc();
+            gloEls.toc.classList.remove("pending");
+            gloEls.tocToggle.hidden = false;
+        } else {
+            gloEls.toc.classList.add("no-toc");
+        }
+        gloEls.doc.classList.add("fade-in");
+    };
+
+    worker.onerror = err => {
+        console.error('worker error:', err.message, err.filename, err.lineno, String(err));
+        onError(worker, err.message || "Worker error");
+    };
+
+    const DOC_PATH = "static/taohuashan.docx";
 
     fetch(DOC_PATH)
-        .then(res => {
-            if (!res.ok) throw new Error(`Could not load ${DOC_PATH} (${res.status})`);
-            return res.arrayBuffer();
-        })
-        .then(buf => mammoth.convertToHtml(
-            { arrayBuffer: buf },
-            {
-                styleMap: [
-                    `p[style-name='Title'] => ${DOC_TITLE_SELECTOR}:fresh`,
-                    // h1 is reserved for the doc title, so that there is only 1 h1 per page for accessibility and SEO
-                    "p[style-name='Heading 1'] => h2:fresh",
-                    "p[style-name='Heading 2'] => h3:fresh",
-                    "p[style-name='Heading 3'] => h4:fresh",
-                    "p[style-name='Heading 4'] => h5:fresh",
-                    "p[style-name='Heading 5'] => h6:fresh",
-                    "p[style-name='Heading 6'] => h6:fresh",
-                    "p[style-name='Subtitle'] => div.tight-group > p:fresh"
-                    /* repurpose google doc's built-in "Subtitle" style to mean
-                       a tight group of paragraphs that should be visually grouped
-                       together with no extra spacing between them. The tight group
-                       itself has normal spacing before and after it. */
-                ]
-            }
-        ))
-        .then(result => {
-            if (result.messages.length) {
-                console.warn(`mammoth: ${result.messages.length} message(s)`);
-                result.messages.forEach(m => console.warn(`  [${m.type}] ${m.message}`));
-            }
-            document.querySelector(".loading")?.remove(); // removeloader
-            gloEls.doc.innerHTML = result.value;
-            gloEls.docTitle = gloEls.doc.querySelector(`${DOC_TITLE_SELECTOR}`);
-            setPageTitle(gloEls.docTitle);
-
-            if (moveDocToc()) {
-                normalizeToc();
-                indentToc();
-                gloEls.toc.classList.remove("pending");    // show the sidebar and its "目錄" heading
-                gloEls.tocToggle.hidden = false;              // show the "目錄" button (mobile only via CSS)
-            } else {
-                gloEls.toc.classList.add("no-toc");        // class, not inline style, so CSS stays in control
-            }
-
-            gloEls.doc.classList.add("fade-in");
-        })
+        .then(res => res.ok ? res.arrayBuffer() : Promise.reject(new Error(`Could not load ${DOC_PATH} (${res.status})`)))
+        .then(buf => worker.postMessage(buf, [buf]))
         .catch(err => {
-            gloEls.doc.setAttribute("role", "alert");
-            gloEls.doc.textContent = "Error: " + err.message;
-            gloEls.toc.classList.add("no-toc");
+            onError(worker, err.message || "Fetch error");
         });
 }
 
