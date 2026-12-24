@@ -290,6 +290,7 @@ footer {
 @media (max-width: 800px) {
     .layout {
         display: block;
+        padding: 0 var(--spacer1);
     }
 
     #doc {
